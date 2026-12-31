@@ -2,6 +2,7 @@
 // Base layout component for all pages
 // Imports global styles and sets default metadata
 import "../styles/global.css";
+import Footer from "../components/Footer.astro";
 
 // Default SEO metadata
 const title = `Will Jones | Delivering high-impact technology solutions`;
@@ -47,9 +48,9 @@ const description = `Will Jones: DevOps Security Leader with 10+ years of experi
     <link rel="icon" type="image/png" href="/running.png" />
 
     <!-- 
-	  Preload Fonts
-	  Ensures text renders with proper font weight and style
-	-->
+      Preload Fonts
+      Ensures text renders with proper font weight and style
+    -->
     <link
       rel="preload"
       href="/fonts/outfit-variable.woff2"
@@ -75,20 +76,5 @@ const description = `Will Jones: DevOps Security Leader with 10+ years of experi
     Body Content
     Slot for page-specific content injection
   -->
-  <body>
-    <slot />
-  </body>
+  <body><main><slot /></main><Footer /></body>
 </html>
-
-<!-- 
-  Base Reset Styles
-  Ensures consistent starting point across browsers
--->
-<style>
-  html,
-  body {
-    margin: 0;
-    width: 100%;
-    height: 100%;
-  }
-</style>

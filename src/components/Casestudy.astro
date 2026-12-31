@@ -99,181 +99,122 @@ const {
 </section>
 
 <style>
-  /* 
-    Back Button Container
-    Provides visual separation from hero section
-    Light background makes button stand out
-  */
   .back-button-container {
-    background: #e8f0f7;
+    background: var(--bg);
   }
 
-  /* 
-    Back Button Styles
-    Designed for clear visibility and interaction
-    Uses color transition for hover feedback
-  */
   .back-button {
-    display: inline-block;
-    margin: 1rem;
-    padding: 0.5rem 1rem;
-    background: #1e3c72;
-    color: white;
-    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 1.5rem clamp(1.25rem, 5vw, 2rem);
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--accent-strong);
+    font-size: 0.95rem;
+    font-weight: 600;
     text-decoration: none;
-    font-size: 1rem;
-    transition: background 0.3s ease;
-    font-family: "Inter", sans-serif;
   }
 
-  .back-button:hover {
-    background: #152a4d;
+  .back-button:hover,
+  .back-button:focus-visible {
+    color: var(--accent);
   }
 
-  /* 
-    Hero Section Styles
-    Full-height introduction with gradient background
-    Typography establishes visual hierarchy
-  */
   .page-hero {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    height: 30vh;
-    padding: 2rem;
-    background: linear-gradient(
-      to bottom,
-      #e8f0f7 0%,
-      #e8f0f7 50%,
-      #f9f9f9 90%,
-      #f9f9f9 100%
-    );
-    color: #2e2e2e;
+    min-height: auto;
+    max-width: var(--content);
+    margin-inline: auto;
+    padding: clamp(3rem, 7vw, 6rem) clamp(1.25rem, 5vw, 2rem) 2rem;
+    background: transparent;
+    border-bottom: 1px solid var(--border);
   }
 
   .page-title {
-    font-size: 3rem;
-    font-weight: bold;
-    margin: 0;
-    line-height: 1.1;
-    font-family: "Inter", sans-serif;
+    font-size: clamp(2.25rem, 6vw, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
   }
 
   .page-description {
-    font-size: 1.25rem;
     margin-top: 1rem;
-    font-family: "Lato", sans-serif;
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+    color: var(--muted);
   }
 
-  /* 
-    Main Content Area
-    Light background for readability
-    Constrained width for optimal line length
-  */
   .page-content {
-    padding: 2rem;
-    background: #f9f9f9;
+    padding: 2rem clamp(1.25rem, 5vw, 2rem) clamp(4rem, 8vw, 7rem);
+    background: var(--bg);
   }
 
   .content-container {
-    max-width: 800px;
-    margin: 0 auto;
+    max-width: var(--prose);
+    margin-inline: auto;
   }
 
-  /* 
-    Content Typography
-    Clear heading hierarchy with consistent spacing
-    Body text optimized for readability
-  */
   .content-container h2 {
-    font-size: 2rem;
-    font-weight: bold;
-    margin-top: 2rem;
-    margin-bottom: 1rem;
-    font-family: "Inter", sans-serif;
+    margin: 2.5rem 0 1rem;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  .content-container p,
+  .content-container li {
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.75;
   }
 
   .content-container p {
-    font-size: 1.1rem;
-    line-height: 1.6;
     margin-bottom: 1.5rem;
-    font-family: "Lato", sans-serif;
   }
 
   .content-container ul {
     margin-bottom: 1.5rem;
-    padding-left: 1.5rem;
+    padding-left: 1.25rem;
   }
 
   .content-container li {
     margin-bottom: 0.5rem;
   }
 
-  /* 
-    Diagram Container
-    Centered presentation with caption support
-    Subtle border defines image boundary
-  */
   .diagram-container {
     margin: 2rem 0;
-    text-align: center;
+    padding: clamp(0.75rem, 3vw, 1.5rem);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: 0 8px 24px rgba(23, 32, 51, 0.05);
   }
 
   .architecture-diagram {
-    max-width: 100%;
+    width: 100%;
     height: auto;
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
+    border: 0;
+    border-radius: var(--radius-sm);
   }
 
   .diagram-caption {
     font-size: 0.9rem;
-    color: #666;
+    color: var(--muted);
     margin-top: 0.5rem;
   }
 
-  /* 
-    Tablet Responsive Adjustments
-    Scales typography for medium screens
-  */
-  @media (max-width: 768px) {
-    .page-title {
-      font-size: 2.5rem;
+  @media (max-width: 640px) {
+    .page-hero {
+      padding: 3rem 1.25rem 2rem;
     }
 
-    .page-description {
-      font-size: 1.1rem;
+    .page-content {
+      padding: 2rem 1.25rem 4rem;
     }
 
-    .content-container h2 {
-      font-size: 1.75rem;
-    }
-
-    .content-container p {
+    .content-container p,
+    .content-container li {
       font-size: 1rem;
-    }
-  }
-
-  /* 
-    Mobile Responsive Adjustments
-    Further scales typography for small screens
-  */
-  @media (max-width: 480px) {
-    .page-title {
-      font-size: 2rem;
-    }
-
-    .page-description {
-      font-size: 1rem;
-    }
-
-    .content-container h2 {
-      font-size: 1.5rem;
-    }
-
-    .content-container p {
-      font-size: 0.9rem;
     }
   }
 </style>

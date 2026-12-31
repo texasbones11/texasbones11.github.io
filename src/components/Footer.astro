@@ -86,106 +86,63 @@
 </footer>
 
 <style>
-  /* 
-      Footer base styles
-      Light background with subtle top border
-      Centered content with padding
-    */
   .footer {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 1.5rem;
-    background: #f9f9f9;
-    border-top: 1px solid #e0e0e0;
+    padding: 2.5rem 1.25rem;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
   }
 
-  /* 
-      Footer content container
-      Centers all child elements
-    */
   .footer-content {
+    max-width: var(--content);
+    margin-inline: auto;
     text-align: center;
   }
 
-  /* 
-      Call-to-action text
-      Standard font size with bottom margin
-    */
   .footer-text {
-    font-size: 1rem;
-    color: #333;
+    color: var(--muted);
     margin-bottom: 1rem;
   }
 
-  /* 
-      Social buttons container
-      Flex layout with consistent spacing
-    */
   .footer-buttons {
     display: flex;
     gap: 1.5rem;
     justify-content: center;
   }
 
-  /* 
-      Individual social button styles
-      Circular shape with hover effects
-      Accessible contrast colors
-    */
   .footer-button {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
-    background: #333;
-    color: white;
+    background: var(--text);
+    color: var(--surface);
     transition:
-      background 0.3s ease,
-      transform 0.3s ease;
+      background 180ms ease,
+      transform 180ms ease;
   }
 
-  /* 
-      Button hover state
-      Darker background with subtle lift effect
-    */
-  .footer-button:hover {
-    background: #555;
+  .footer-button:hover,
+  .footer-button:focus-visible {
+    background: var(--accent-strong);
     transform: translateY(-2px);
   }
 
-  /* 
-      SVG icon sizing
-      Matches button dimensions
-    */
   .footer-button svg {
     width: 24px;
     height: 24px;
   }
 
-  /* 
-      Copyright text
-      Additional padding for separation
-    */
   .copyright-text {
-    padding: 1.5rem;
-    text-align: center;
+    padding: 1.25rem 0 0;
+    color: var(--muted);
+    font-size: 0.875rem;
   }
 
-  /* 
-      Mobile responsive adjustments
-      Smaller buttons and spacing on small screens
-    */
-  @media (max-width: 480px) {
+  @media (max-width: 640px) {
     .footer-buttons {
       gap: 1rem;
-    }
-
-    .footer-button {
-      width: 36px;
-      height: 36px;
     }
 
     .footer-button svg {
