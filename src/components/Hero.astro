@@ -8,14 +8,13 @@
     <h1 class="hero-title">I'm Will Jones</h1>
 
     <p class="hero-description">
-      I build
+      <span class="build-prefix">I build</span>
       <span class="text-container">
-        <!-- Animated text elements that will swap positions -->
-        <span class="animated-text fast">fast</span>
-        <span class="animated-text stuff">stuff</span>
+        <span class="animated-text fast">fast stuff</span>
+        <span class="animated-text stuff">stuff fast</span>
       </span>
-      - driving innovation and delivering impact
     </p>
+    <p class="hero-tagline">- driving innovation and delivering impact</p>
 
     <!-- Bullet Points - Key experience highlights -->
     <ul class="experience-list">
@@ -23,257 +22,190 @@
       <li>5+ years leading high-performing teams</li>
       <li>Transforming great ideas into reality</li>
     </ul>
+
+    <a class="scroll-link" href="#case-studies">
+      See my work <span aria-hidden="true">↓</span>
+    </a>
   </div>
 </section>
 
 <style>
-  /* Hero section base styles */
   .hero {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start; /* Content aligned to top */
-    align-items: flex-start; /* Content aligned to left */
-    padding: 4rem; /* Generous padding for desktop */
     position: relative;
-    overflow: hidden; /* Contain blurred background edges */
+    isolation: isolate;
+    min-height: min(760px, 90vh);
+    display: grid;
+    align-items: center;
+    width: 100%;
+    padding: clamp(5rem, 10vw, 8rem) clamp(1.25rem, 5vw, 4rem);
+    overflow: hidden;
+    color: var(--hero-text);
+    background:
+      radial-gradient(circle at 82% 12%, rgba(129, 140, 248, 0.42), transparent 36%),
+      radial-gradient(circle at 8% 92%, rgba(45, 212, 191, 0.12), transparent 32%),
+      linear-gradient(135deg, #11152f 0%, #1e1b4b 52%, #312e81 100%);
   }
 
-  /* Blurred background image effect */
   .hero::before {
     content: "";
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: url("../assets/background-tech.webp"); /* Tech-themed background */
-    background-size: cover;
-    background-position: center;
-    filter: blur(10px); /* Creates the blurred effect */
-    z-index: -1; /* Ensures background stays behind content */
+    inset: 0;
+    z-index: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: linear-gradient(to bottom, black, transparent 85%);
+    pointer-events: none;
   }
 
-  /* Gradient fade effect at bottom */
-  .hero::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 50%; /* Covers bottom half of hero */
-    background: linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, 0) 30%,
-      #f9f9f9 80%,
-      #f9f9f9 100%
-    ); /* Transparent to white gradient */
-    z-index: 0; /* Above background but below content */
-  }
-
-  /* Content container positioning */
   .hero-content {
     position: relative;
-    z-index: 1; /* Ensures content appears above effects */
-    color: #2e2e2e; /* Dark gray for readability */
-    padding: 1.5rem;
+    z-index: 1;
+    width: 100%;
+    max-width: var(--content);
+    margin-inline: auto;
   }
 
-  /* Main title styling */
   .hero-title {
-    font-size: 4rem; /* Large, attention-grabbing size */
-    font-weight: bold;
-    margin: 0;
-    line-height: 1.1;
-    max-width: 100%; /* Prevents text overflow */
+    color: var(--hero-text);
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 1.02;
   }
 
-  /* Description text styling */
   .hero-description {
-    position: relative;
-    font-size: 2rem; /* Prominent but smaller than title */
-    margin-top: 1rem; /* Space between title and description */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25em;
+    margin-top: 1rem;
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    color: var(--hero-muted);
+    max-width: 760px;
+    line-height: 1.6;
   }
 
-  /* Container for animated text elements */
+  .build-prefix,
   .text-container {
-    display: inline-flex;
-    align-items: center;
-    position: relative;
-    overflow: visible; /* Allows animation overflow */
-    gap: 0.3rem; /* Space between animated words */
+    flex: 0 0 auto;
+    white-space: nowrap;
   }
 
-  /* Base animated text styling */
+  .text-container {
+    display: inline-grid;
+    grid-template-columns: auto;
+    min-height: 1.6em;
+  }
+
+  .hero-tagline {
+    margin-top: 0.25rem;
+    color: var(--hero-muted);
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+  }
+
   .animated-text {
-    position: relative;
-    display: inline-block;
-    white-space: nowrap; /* Prevents text wrapping during animation */
+    grid-area: 1 / 1;
+    white-space: nowrap;
   }
 
-  /* Specific styling for "fast" text */
   .fast {
-    animation: moveRight 7s infinite; /* Continuous right movement */
-    font-weight: bold;
-    color: #2c7a7b; /* Teal color for emphasis */
+    color: var(--hero-accent);
+    font-weight: 650;
+    opacity: 1;
+    animation: fastFade 7s infinite;
   }
 
-  /* Specific styling for "stuff" text */
   .stuff {
-    animation: moveLeft 7s infinite; /* Continuous left movement */
+    color: var(--hero-accent);
+    font-weight: 650;
+    opacity: 0;
+    animation: stuffFade 7s infinite;
   }
 
-  /* Experience list styling */
   .experience-list {
-    margin-top: 1.5rem; /* Space from description */
-    padding-left: 1.5rem; /* Proper bullet point indentation */
-    list-style-type: disc; /* Traditional bullet points */
-    font-size: 1.25rem;
-    color: #2e2e2e;
+    display: grid;
+    gap: 0.65rem;
+    margin-top: 1.5rem;
+    padding-left: 0;
+    list-style: none;
+    color: #e0e7ff;
+    font-size: clamp(1rem, 2vw, 1.125rem);
   }
 
   .experience-list li {
-    margin-bottom: 0.5rem; /* Space between list items */
+    display: flex;
+    gap: 0.75rem;
   }
 
-  /* Animation for moving text to the right */
-  @keyframes moveRight {
+  .experience-list li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    flex: 0 0 auto;
+    margin-top: 0.65em;
+    border-radius: 50%;
+    background: var(--hero-accent);
+    box-shadow: 0 0 0 4px rgba(165, 180, 252, 0.12);
+  }
+
+  @keyframes fastFade {
     0%,
-    38% {
-      transform: translateX(0); /* Initial position */
+    38%,
+    95%,
+    100% {
+      opacity: 1;
     }
     40%,
     93% {
-      transform: translateX(calc(95% + 0.65rem)); /* Moves right of "stuff" */
-    }
-    95%,
-    100% {
-      transform: translateX(0); /* Returns to start */
+      opacity: 0;
     }
   }
 
-  /* Animation for moving text to the left */
-  @keyframes moveLeft {
+  @keyframes stuffFade {
     0%,
-    38% {
-      transform: translateX(0); /* Initial position */
+    38%,
+    95%,
+    100% {
+      opacity: 0;
     }
     40%,
     93% {
-      transform: translateX(calc(-88% - 0.5rem)); /* Moves left of "fast" */
-    }
-    95%,
-    100% {
-      transform: translateX(0); /* Returns to start */
+      opacity: 1;
     }
   }
 
-  /* Tablet responsive adjustments */
-  @media (max-width: 768px) {
-    .hero {
-      padding: 1rem; /* Reduced padding */
-    }
-
-    .hero-title {
-      font-size: 3rem; /* Smaller heading */
-    }
-
-    .hero-description {
-      font-size: 1.25rem; /* Smaller description */
-    }
-
-    .text-container {
-      gap: 0.3rem; /* Adjusted spacing */
-    }
-
-    .experience-list {
-      font-size: 1.1rem; /* Slightly smaller text */
-    }
-
-    /* Adjusted animations for tablet */
-    @keyframes moveRight {
-      0%,
-      38% {
-        transform: translateX(0);
-      }
-      40%,
-      93% {
-        transform: translateX(calc(95% + 0.5rem));
-      }
-      95%,
-      100% {
-        transform: translateX(0);
-      }
-    }
-
-    @keyframes moveLeft {
-      0%,
-      38% {
-        transform: translateX(0);
-      }
-      40%,
-      93% {
-        transform: translateX(calc(-85% - 0.5rem));
-      }
-      95%,
-      100% {
-        transform: translateX(0);
-      }
-    }
+  .scroll-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    margin-top: 1.5rem;
+    padding: 0 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--hero-text);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    backdrop-filter: blur(8px);
   }
 
-  /* Mobile responsive adjustments */
-  @media (max-width: 480px) {
+  .scroll-link:hover,
+  .scroll-link:focus-visible {
+    border-color: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    text-decoration: none;
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 640px) {
     .hero {
-      padding: 1rem; /* Minimal padding */
-    }
-
-    .hero-title {
-      font-size: 2.5rem; /* Smaller heading */
-      max-width: 90%; /* Prevents overflow */
-    }
-
-    .hero-description {
-      font-size: 1rem; /* Smaller description */
-    }
-
-    .text-container {
-      gap: 0.3rem; /* Tight spacing */
-    }
-
-    .experience-list {
-      font-size: 1rem; /* Smallest readable size */
-    }
-
-    /* Adjusted animations for mobile */
-    @keyframes moveRight {
-      0%,
-      38% {
-        transform: translateX(0);
-      }
-      40%,
-      93% {
-        transform: translateX(calc(95% + 0.5rem));
-      }
-      95%,
-      100% {
-        transform: translateX(0);
-      }
-    }
-
-    @keyframes moveLeft {
-      0%,
-      38% {
-        transform: translateX(0);
-      }
-      40%,
-      93% {
-        transform: translateX(calc(-85% - 0.5rem));
-      }
-      95%,
-      100% {
-        transform: translateX(0);
-      }
+      min-height: auto;
+      padding: 5rem 1.25rem 4rem;
     }
   }
 </style>

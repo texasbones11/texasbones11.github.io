@@ -1,7 +1,7 @@
 ---
 // Import placeholder images (replace with actual images in production)
 // Using Astro's optimized Image component for better performance
-import awsCostImage from "../assets/ec2-scaling.webp";
+import awsCostImage from "../assets/EC2-scaling.webp";
 import soc2Image from "../assets/soc2-fast.webp";
 import k8sImage from "../assets/rancher-to-kubernetes.webp";
 import aiDevopsImage from "../assets/ai-communication.webp";
@@ -14,7 +14,12 @@ import { Image } from "astro:assets";
   Each card contains an image, heading, and descriptive text
   Links to different service pages
 -->
-<section class="cards-section">
+<section class="cards-section" id="case-studies">
+  <div class="section-heading">
+    <span class="section-kicker">Selected work</span>
+    <span class="section-line" aria-hidden="true"></span>
+    <span class="section-count">04 projects</span>
+  </div>
   <div class="cards-container">
     <!-- SOC 2 Compliance Card -->
     <a href="/modernsoc2" class="card">
@@ -83,93 +88,115 @@ import { Image } from "astro:assets";
 </section>
 
 <style>
-  /* Base section styling with light background */
   .cards-section {
-    padding: 2rem;
-    background: #f9f9f9;
+    padding: clamp(3rem, 7vw, 6rem) clamp(1.25rem, 5vw, 2rem);
+    background: linear-gradient(180deg, var(--bg) 0%, #f0f2fa 100%);
+    scroll-margin-top: 1rem;
   }
 
-  /* Flex container for responsive card grid */
-  .cards-container {
+  .section-heading {
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    max-width: var(--content);
+    margin: 0 auto 2rem;
+  }
+
+  .section-kicker {
+    color: var(--accent-strong);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border), transparent);
+  }
+
+  .section-count {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  .cards-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
-    justify-content: center;
-    max-width: 1200px;
+    max-width: var(--content);
     margin: 0 auto;
   }
 
-  /* Individual card styling with hover effects */
   .card {
-    flex: 1 1 calc(33.333% - 1.5rem);
-    background: white;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 0;
+    background: linear-gradient(145deg, #ffffff 0%, #fbfbff 100%);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.07);
     text-decoration: none;
-    color: inherit;
     transition:
-      transform 0.3s ease,
-      box-shadow 0.3s ease;
+      transform 180ms ease,
+      box-shadow 180ms ease,
+      border-color 180ms ease;
   }
 
-  /* Hover state with elevation effect */
-  .card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  .card:hover,
+  .card:focus-visible {
+    transform: translateY(-4px);
+    border-color: rgba(99, 102, 241, 0.45);
+    box-shadow: var(--shadow);
   }
 
-  /* Container for card images with fixed aspect ratio */
   .image-container {
-    height: 300px;
+    aspect-ratio: 16 / 10;
     width: 100%;
     overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #f0f0f0;
+    background: linear-gradient(135deg, #eef2ff, #f5f3ff);
   }
 
-  /* Ensure images fill container properly */
   .image-container img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 300ms ease;
   }
 
-  /* Text content area with flexible spacing */
+  .card:hover .image-container img,
+  .card:focus-visible .image-container img {
+    transform: scale(1.025);
+  }
+
   .text-content {
-    padding: 1.5rem;
-    flex: 1;
     display: flex;
+    flex: 1;
     flex-direction: column;
+    gap: 0.65rem;
+    padding: 1.5rem;
   }
 
-  /* Card heading style */
   .text-content h2 {
+    margin: 0;
     font-size: 1.25rem;
-    margin-bottom: 0.75rem;
-    color: #333;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--text);
   }
 
-  /* Card description text style */
   .text-content p {
+    margin: auto 0 0;
+    padding-top: 0.5rem;
     font-size: 0.95rem;
-    color: #666;
-    margin-top: auto;
+    color: var(--muted);
   }
 
-  /* Tablet layout - 2 cards per row */
-  @media (max-width: 768px) {
-    .card {
-      flex: 1 1 calc(50% - 1.5rem);
-    }
-  }
-
-  /* Mobile layout - single column */
-  @media (max-width: 480px) {
-    .card {
-      flex: 1 1 100%;
+  @media (max-width: 640px) {
+    .cards-container {
+      grid-template-columns: 1fr;
     }
   }
 </style>

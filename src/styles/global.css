@@ -1,45 +1,92 @@
-/* 
-  Global Style Reset
-  =================
-  Removes default browser styling to ensure consistent baseline
-  across all browsers and devices. This creates a clean slate
-  for consistent styling throughout the application.
-*/
-body, h1, h2, h3, p {
-    margin: 0;
-    padding: 0;
+:root {
+    --bg: #f5f6fb;
+    --surface: #ffffff;
+    --surface-soft: #e9edf7;
+    --text: #141a2e;
+    --muted: #5b6478;
+    --accent: #6366f1;
+    --accent-strong: #4f46e5;
+    --border: #dfe4f0;
+    --shadow: 0 20px 50px rgba(30, 41, 59, 0.1);
+    --hero: #111633;
+    --hero-accent: #a5b4fc;
+    --hero-text: #f8faff;
+    --hero-muted: #c7cbea;
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --content: 1120px;
+    --prose: 760px;
 }
 
-/* 
-  Outfit Font Face Definition
-  ==========================
-  Loads the Outfit variable font with these characteristics:
-  - Supports weights from 100 (thin) to 900 (black)
-  - Modern sans-serif design with excellent readability
-  - Uses WOFF2 format for optimal compression
-  - font-display: swap prevents invisible text during load
-*/
 @font-face {
     font-family: 'Outfit';
     src: url('/fonts/outfit-variable.woff2') format('woff2');
-    font-weight: 100 900; /* Variable font range */
+    font-weight: 100 900;
     font-style: normal;
-    font-display: swap; /* Optional: improves loading behavior */
+    font-display: swap;
 }
 
-/*
-  Base Body Styles
-  ================
-  Establishes fundamental typography and visual foundation:
-  - Outfit font stack (with system sans-serif fallback)
-  - 1.6 line height for optimal reading comfort
-  - Light neutral background (#f9f9f9) reduces eye strain
-  - Dark gray text (#2e2e2e) provides high contrast while
-    being softer than pure black
-*/
+html {
+    color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+    margin: 0;
+}
+
 body {
-    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    font-family: Outfit, sans-serif;
     line-height: 1.6;
-    background-color: #f9f9f9;
-    color: #2e2e2e;
+    background: var(--bg);
+    color: var(--text);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fast,
+    .stuff {
+        animation: none !important;
+    }
+
+    .fast {
+        opacity: 1;
+    }
+
+    .stuff {
+        opacity: 0;
+    }
+
+    .card,
+    .card img,
+    .footer-button {
+        transition: none !important;
+        transform: none !important;
+    }
 }

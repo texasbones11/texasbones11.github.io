@@ -105,7 +105,6 @@ Linking between pages:
 ```astro
 ---
 // Layout.astro
-import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 const { title } = Astro.props;
 ---
@@ -114,7 +113,6 @@ const { title } = Astro.props;
     <title>{title}</title>
   </head>
   <body>
-    <Header />
     <main>
       <slot /> <!-- Page content injected here -->
     </main>
@@ -157,13 +155,7 @@ import Layout from '../layouts/Layout.astro';
 
 1. **Format Conversion** (WebP recommended)
 
-   ```bash
-   # Install webp tools
-   bun add -g webp
-
-   # Convert with quality 80 (0-100 scale)
-   cwebp -q 80 input.jpg -o output.webp
-   ```
+   Import images from `src/assets` and render them with Astro's `Image` component. Astro emits optimized assets at build time; no separate global WebP tool is required.
 
 2. **Astro Image Component**
 
@@ -175,10 +167,10 @@ import Layout from '../layouts/Layout.astro';
    <Image
      src={heroImage}
      alt="Descriptive text"
-     loading="eager" // or "lazy" for below-fold
-     formats={['avif', 'webp']}
      width={1200}
      height={630}
+     loading="lazy"
+     decoding="async"
    />
    ```
 
@@ -200,19 +192,9 @@ import Layout from '../layouts/Layout.astro';
    # Store fonts in public directory
    mkdir -p public/fonts
    ```
-2. **Download font**
+2. **Download the font**
 
-- Put the font link from [Google Fonts](https://fonts.google.com/) in your browser
-
-  ```bash
-  https://fonts.googleapis.com/css2?family=Outfit:wght@100..900
-
-  ```
-
-- Choose the Latin URL from the webpage and place that in your browser to download the font. Rename it after downloading.
-  ```bash
-  src: url(https://fonts.gstatic.com/s/outfit/v11/abcdefghijklmnopqrstuvwxyz.woff2) format('woff2');
-  ```
+   Download the WOFF2 file from Google Fonts or your font provider and save it as `public/fonts/outfit-variable.woff2`. Keeping the font local avoids a third-party font request.
 
 3. **Font Face Definition**
 

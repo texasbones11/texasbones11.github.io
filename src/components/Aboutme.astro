@@ -57,115 +57,64 @@ const { headshotUrl, name, tagline, description } = Astro.props;
 </section>
 
 <style>
-  /* 
-    Base styles for the about me section
-    Centered layout with light background for contrast
-  */
   .aboutme {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 2rem;
-    text-align: center;
-    background: #f9f9f9; /* Light background to distinguish section */
+    padding: clamp(3rem, 7vw, 6rem) clamp(1.25rem, 5vw, 2rem);
+    background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);
   }
 
-  /* 
-    Content container with max-width for readability
-    Flex column layout maintains vertical flow
-  */
   .aboutme-content {
-    max-width: 800px; /* Constrain width for better readability */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.5rem; /* Consistent spacing between elements */
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(1.5rem, 5vw, 3rem);
+    max-width: var(--content);
+    margin-inline: auto;
+    text-align: left;
   }
 
-  /* 
-    Profile headshot styling
-    Circular image with border and subtle shadow for depth
-  */
   .aboutme-headshot {
     width: 150px;
     height: 150px;
-    border-radius: 50%; /* Creates circular crop */
-    object-fit: cover; /* Ensures image fills circle without distortion */
-    border: 4px solid #fff; /* Clean white border */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Soft shadow for depth */
+    border-radius: 24px;
+    border: 4px solid var(--surface);
+    box-shadow: var(--shadow);
+    object-fit: cover;
+    object-position: center 25%;
   }
 
-  /* 
-    Name styling - primary visual hierarchy element
-    Large size for prominence
-  */
   .aboutme-name {
-    font-size: 2.5rem;
-    margin: 0; /* Remove default margins */
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
   }
 
-  /* 
-    Tagline styling - secondary information
-    Slightly smaller with subdued color
-  */
   .aboutme-tagline {
-    font-size: 1.5rem;
-    margin: 0;
-    color: #666; /* Subdued gray for visual hierarchy */
-  }
-
-  /* 
-    Description styling - body text
-    Optimized for readability with line-height and max-width
-  */
-  .aboutme-description {
+    margin-top: 0.5rem;
+    color: var(--accent-strong);
     font-size: 1.1rem;
-    line-height: 1.6; /* Comfortable reading line height */
-    max-width: 600px; /* Optimal line length for readability */
-    color: #444; /* Slightly darker than tagline for content */
+    font-weight: 600;
   }
 
-  /* 
-    Tablet responsive adjustments
-    Scales down typography and spacing for medium screens
-  */
-  @media (max-width: 768px) {
-    .aboutme {
-      padding: 1.5rem; /* Slightly reduced padding */
-    }
-
-    .aboutme-name {
-      font-size: 2rem; /* Smaller heading */
-    }
-
-    .aboutme-tagline {
-      font-size: 1.25rem; /* Smaller tagline */
-    }
-
-    .aboutme-description {
-      font-size: 1rem; /* Smaller body text */
-    }
+  .aboutme-description {
+    max-width: var(--prose);
+    margin-top: 1.25rem;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.75;
   }
 
-  /* 
-    Mobile responsive adjustments
-    Further scales down elements for small screens
-  */
-  @media (max-width: 480px) {
+  @media (max-width: 640px) {
     .aboutme {
-      padding: 1rem; /* Minimal padding */
+      padding: 3rem 1.25rem;
     }
 
-    .aboutme-name {
-      font-size: 1.75rem; /* Compact heading */
+    .aboutme-content {
+      grid-template-columns: 1fr;
     }
 
-    .aboutme-tagline {
-      font-size: 1.1rem; /* Compact tagline */
-    }
-
-    .aboutme-description {
-      font-size: 0.9rem; /* Compact body text */
+    .aboutme-headshot {
+      width: 112px;
+      height: 112px;
     }
   }
 </style>
